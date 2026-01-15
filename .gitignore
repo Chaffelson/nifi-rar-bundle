@@ -1,0 +1,7 @@
+target/
+*.iml
+.idea/
+*.class
+*.jar
+*.nar
+!src/test/resources/*.rar

@@ -1,0 +1,8 @@
+NiFi Unpack RAR Processor
+Copyright 2024
+
+This product includes software developed at
+The Apache Software Foundation (http://www.apache.org/).
+
+This product bundles 'sevenzipjbinding' (https://github.com/borisbrodski/sevenzipjbinding)
+which is available under the GNU Lesser General Public License (LGPL) version 2.1.
