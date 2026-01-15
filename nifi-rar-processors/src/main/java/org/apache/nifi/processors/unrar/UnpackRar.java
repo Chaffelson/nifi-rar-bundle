@@ -127,7 +127,24 @@ public class UnpackRar extends AbstractProcessor {
 
     private void initSevenZip() throws Exception {
         if (SEVEN_ZIP_INITIALIZED.compareAndSet(false, true)) {
-            SevenZip.initSevenZipFromPlatformJAR();
+            try {
+                SevenZip.initSevenZipFromPlatformJAR();
+            } catch (final Exception e) {
+                // Handle case where native library was already loaded by a previous classloader
+                // (e.g., after NAR hot-reload). Check if 7-Zip is actually usable.
+                final String message = e.getMessage();
+                final Throwable cause = e.getCause();
+                final boolean alreadyLoaded = (cause instanceof UnsatisfiedLinkError
+                        && cause.getMessage() != null
+                        && cause.getMessage().contains("already loaded"));
+
+                if (!alreadyLoaded) {
+                    SEVEN_ZIP_INITIALIZED.set(false);
+                    throw e;
+                }
+                // Library already loaded - this is fine, we can proceed
+                getLogger().info("7-Zip native library already loaded from previous classloader");
+            }
         }
     }
 

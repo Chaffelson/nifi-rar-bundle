@@ -92,6 +92,16 @@ This processor is provided under the Apache License 2.0.
 
 This bundle includes sevenzipjbinding which is LGPL licensed. The LGPL allows linking/bundling for use in proprietary or differently-licensed applications.
 
+## Development Notes
+
+This processor uses JNI (Java Native Interface) via sevenzipjbinding. When iterating during development:
+
+- **Hot-reloading NARs** with the same version will fail with "Native Library already loaded in another classloader"
+- **Workaround:** Bump the version number on each rebuild (e.g., 1.0.0 → 1.0.1) to create a fresh classloader
+- **Alternative:** Restart NiFi to clear the JVM's native library cache
+
+This is only relevant during development. Production deployments (single NAR install) are unaffected.
+
 ## Limitations
 
 - Designed for single-archive input (one RAR file per FlowFile)
